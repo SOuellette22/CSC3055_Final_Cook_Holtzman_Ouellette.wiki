@@ -17,7 +17,6 @@ Add an overview of the project here
 
 - Sean Ouellette:
   - [GitHub Page](/SOuellette22)
-  - [Email](ouellettese04@gamail.com)
 
 - Seth Holtzman:
   - [GitHub Page](/SethMC26)
