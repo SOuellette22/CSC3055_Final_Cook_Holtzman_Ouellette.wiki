@@ -1,17 +1,23 @@
-# Network Database
+# Protocols
+
+- [Network Database](##network-database)
+- [Application Layer](##application-layer)
+
+
+## Network Database
 
 Network database is an I2P implementation of a distributed hash table using Kademlia with a few changes. I2P uses a FloodFill algorithm where routers self-select based on bandwidth and perceived trustworthiness to be special routers to handle most traffic. Given a small network (~10,000 peers), most lookups are O(1). Floodfill routers know most of their neighborhood. Each Router tries to detect bad behavior and can report it to other routers, There are also preventions for Sybil attacks; however, this is an ongoing area of improvement for I2P. For our implementation, we assumed everyone is a flood fill router.
 
- - Bootstraping
+### Bootstraping
 ```mermaid
 
 ```
 
-# Application Layer
+## Application Layer
 
 This is where the client can interact with the server through the mini-I2P network layer. The client will be able to add songs to the database, play songs from the database, and list all the songs in the database. The client will also have to create a user account with the database and set up opt authentication.
 
-- Create User: Adding a user to the users database and setting up the authentication process
+### Create User: Adding a user to the users database and setting up the authentication process
 ```mermaid
 sequenceDiagram
 
@@ -27,7 +33,7 @@ sequenceDiagram
   end
 ```
 
-- Authentication: Authenticating the user to the server.
+### Authentication: Authenticating the user to the server.
 
 ```mermaid
 sequenceDiagram
@@ -44,7 +50,7 @@ sequenceDiagram
   end 
 ```
 
-- Adding Songs: This is how clients will add songs to the servers database
+### Adding Songs: This is how clients will add songs to the servers database
 
 ```mermaid
 sequenceDiagram
@@ -72,7 +78,7 @@ sequenceDiagram
   end 
 ```
 
-- Playing Songs: This is how the client will play songs from the server's database
+### Playing Songs: This is how the client will play songs from the server's database
 
 ```mermaid
 sequenceDiagram
@@ -100,7 +106,7 @@ sequenceDiagram
   end 
 ```
 
-- Listing Songs: This is how the client will list all the songs in the database
+### Listing Songs: This is how the client will list all the songs in the database
 
 ```mermaid
 sequenceDiagram
