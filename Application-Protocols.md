@@ -1,8 +1,13 @@
 # Protocols
 
+These are the different protocol types that we had to create and what each one of them intails
+
 - [Network Database](##network-database)
+- [I2NP](##i2pn)
+- [I2CP](##i2cp)
 - [Application Layer](##application-layer)
 
+---
 
 ## Network Database
 
@@ -10,8 +15,19 @@ Network database is an I2P implementation of a distributed hash table using Kade
 
 ### Bootstraping
 ```mermaid
+sequenceDiagram
 
 ```
+
+---
+
+## I2NP
+
+---
+
+## I2CP
+
+---
 
 ## Application Layer
 
