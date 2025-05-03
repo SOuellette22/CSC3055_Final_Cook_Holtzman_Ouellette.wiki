@@ -14,9 +14,19 @@ These are the different protocol types that we had to create, and what each one 
 Network database is an I2P implementation of a distributed hash table using Kademlia with a few changes. I2P uses a FloodFill algorithm where routers self-select based on bandwidth and perceived trustworthiness to be special routers to handle most traffic. Given a small network (~10,000 peers), most lookups are O(1). Floodfill routers know most of their neighborhood. Each Router tries to detect bad behavior and can report it to other routers, There are also preventions for Sybil attacks; however, this is an ongoing area of improvement for I2P. For our implementation, we assumed everyone is a flood fill router.
 
 ### Bootstraping
+   - Observe at the end of bootstrap bootstrap peer knows about new peer and new peer knows about bootstrap router. The bootstrap peer must publish a host and port it is listening for UDP packets so the new peer can send the first Store message.
 ```mermaid
 sequenceDiagram
-
+   New Peer ->> Bootstrap Peer: Store(New Peer)
+   note over New Peer: Wait (1 Second)
+   New Peer ->> Bootstrap Peer: Lookup(key: New Peer, from: New Peer)
+   Bootstrap Peer ->> New Peer: Store(Bootstrap peer)
+   note over New Peer: Wait (1 Second)
+   opt Learn about other routers
+      New Peer ->> Bootstrap Peer: Lookup(Key)
+      Bootstrap Peer ->> New Peer: Search Reply
+   end
+      
 ```
 
 ---
