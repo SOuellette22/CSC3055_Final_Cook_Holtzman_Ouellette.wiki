@@ -33,7 +33,7 @@ sequenceDiagram
 
 This is where the client can interact with the server through the mini-I2P network layer. The client will be able to add songs to the database, play songs from the database, and list all the songs in the database. The client will also have to create a user account with the database and set up opt authentication.
 
-### Create User: 
+### Create User 
 - Adding a user to the users database and setting up the authentication process
 ```mermaid
 sequenceDiagram
@@ -50,7 +50,7 @@ sequenceDiagram
   end
 ```
 
-### Authentication: 
+### Authentication 
 - Authenticating the user to the server.
 
 ```mermaid
@@ -68,7 +68,7 @@ sequenceDiagram
   end 
 ```
 
-### Adding Songs: 
+### Adding Songs
 - This is how clients will add songs to the server's database
 
 ```mermaid
@@ -97,7 +97,7 @@ sequenceDiagram
   end 
 ```
 
-### Playing Songs: 
+### Playing Songs
 - This is how the client will play songs from the server's database
 
 ```mermaid
@@ -126,7 +126,7 @@ sequenceDiagram
   end 
 ```
 
-### Listing Songs: 
+### Listing Songs 
 - This is how the client will list all the songs in the database
 
 ```mermaid
