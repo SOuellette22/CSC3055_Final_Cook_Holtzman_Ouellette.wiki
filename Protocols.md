@@ -29,6 +29,175 @@ sequenceDiagram
       
 ```
 
+### Database Store
+   - This is simplified
+```mermaid
+sequenceDiagram
+  participant Alice's In-Tunnel
+  Alice ->> Bob: DatabaseStore
+  opt replyFlag > 0
+    Alice's In-Tunnel ->> Alice: DeliverStatus
+  end
+```
+   - This is the full thing
+```mermaid
+sequenceDiagram
+  participant Alice's In-Tunnel
+  alt Router to Router
+    Alice ->> Bob: Store
+  else From - Tunnel
+    Bob's In-Tunnel ->> Bob: Store
+  end
+  opt replyFlag > 0
+    note over Bob: Bob runs FindPeerForReply if needed
+    Bob ->> Alice's In-Tunnel: DeliverStatus
+    Alice's In-Tunnel ->> Alice: DeliverStatus
+  end
+```
+
+### Database Lookup
+```mermaid
+sequenceDiagram
+  participant Alice's In-Tunnel
+  Alice ->> Bob: Database Lookup
+  opt replyFlag == 0
+    alt Record found
+      Bob ->> Alice: Database Store
+    else No record
+      Bob ->> Alice: Database Search Reply
+    end
+  end
+  opt replyFlag == 1
+    alt Record found
+      Alice's In-Tunnel ->> Alice: Database Store
+    else No record
+      Alice's In-Tunnel ->> Alice: Database Search Reply
+    end
+  end
+```
+
+### Database Search Reply
+```mermaid
+sequenceDiagram
+  participant Alice
+  participant Bob's In-Tunnel
+  participant Bob
+  participant Peer's In-Tunnel
+  participant Peer
+
+  alt Direct from Router
+    Alice ->> Bob: Search Reply
+  else From Inbound Tunnel
+    Bob's In-Tunnel ->> Bob: Search Reply
+  end
+
+  loop Go through peers
+    note over Bob: bob runs FindPeerForReply if needed
+    alt If RouterInfo - Direct
+      Bob ->> Peer: Lookup
+    else If LeaseSet - Tunnel
+      Bob ->> Peer's In-Tunnel: Lookup
+      Peer's In-Tunnel ->> Peer: Lookup
+    end
+  end
+  alt Found record
+    Peer ->> Bob: Store
+  else Not found
+    Peer ->> Bob: Search Reply
+  end
+
+  alt Found Record
+    Bob's In-Tunnel ->> Bob: Store
+  else Not Found
+    Bob's In-Tunnel ->> Bob: Search Reply
+  end
+```
+
+### Find Peer for Response
+   - Since we send hashes, not actual records it's possible we won't know where to send a reply
+```mermaid
+sequenceDiagram
+  participant Alice's In-Tunnel
+  participant Alice
+  participant Peer's In-Tunnel
+  participant Peer
+
+  note over Alice: Get K closest peers
+  loop Loop over K closest peers
+    alt If Router Info direct peer
+      Alice ->> Peer: Lookup
+    else If Lease Set use tunnel
+      Alice ->> Peer's In-Tunnel: Lookup
+      Peer's In-Tunnel ->> Peer: Lookup
+    end
+  end
+  note over Alice: Wait some time
+  alt Record found
+    Peer ->> Alice: Store
+  else Record not found
+    Peer ->> Alice: Search Reply
+  end
+
+  alt Record found
+    Alice's In-Tunnel ->> Alice: Store
+  else Record not found
+    Alice's In-Tunnel ->> Alice: Search Reply
+  end
+  note over Alice: Check Network DB
+```
+
+### Create Session
+   - Establish a session between a Client and Router
+```mermaid
+sequenceDiagram
+  Client ->> Router: Create Session
+  Router ->> Client: Session Status
+
+  alt Status == ACCEPTED
+    Router ->> Client: Request Lease Set
+    Client ->> Router: Create Lease Set
+  end
+```
+
+### Reliable Client Send
+   - Client sending a message to a destination reliably with best effort
+```mermaid
+sequenceDiagram
+  Client ->> Router: Send Message
+  Router ->> Client: Message Status(Accepted)
+
+  alt Message Delivered
+    Router ->> Client: Message Status(Success)
+  else Message Failed
+    Router ->> Client: Message Status(Best Effort Failure)
+  end
+```
+
+### Unreliable Client Send
+```mermaid
+sequenceDiagram
+  Client ->> Router: Send Message
+```
+
+### Receive Message
+```mermaid
+sequenceDiagram
+  participant Client
+  Router ->> Client: Payload Message
+```
+
+### Destroy Session
+   - Terminate session ... with extreme prejudice
+```mermaid
+sequenceDiagram
+  opt Client Destroyed
+    Client ->> Router: Destroy Session
+  end 
+  opt Router Destroyed
+    Router ->> Client: Session Status(Destroyed)
+  end
+```
+
 ---
 
 ## I2NP
