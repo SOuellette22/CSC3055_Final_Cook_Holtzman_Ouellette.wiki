@@ -7,7 +7,7 @@
 
 ## Overview
 
-This is our Final Project for our Network Security class, where we attempt to make an audio streaming service that uses what we are calling mini-I2P. Mini-I2P is our implementation of I2P that includes some of the features of the anonymous peer-to-peer network. We call it "mini" since we are not including all of the features found in I2P, but we did include the big features of the network, mainly the peer-to-peer tunneling system that allows for end-to-end encryption between users, and much more. 
+This is our Final Project for our Network Security class, where made an audio streaming service that uses what we are calling mini-I2P. Mini-I2P is an anonymity network or "Dark net"(for the normies) inspired by I2P(Invisible Internet Project). We use a Peer-To-Peer overlay network to facilitate anonymous and confidential communication between peers. We used JSON instead of binary and do not include all of the rich features in I2P, we do try to stay true to much of the I2P spec. 
 
 For our audio streaming service, we are using the built-in Java AudioSystem object to play music for the user. This means that we can only allow the playing of .wav files to be uploaded and played from our server. However, our server is completely public to all the users who have access. So once you set up an account with the server and verify, you can see and listen to any song that is in the database.
 
