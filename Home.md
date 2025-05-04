@@ -14,6 +14,7 @@ For our audio streaming service, we are using the built-in Java AudioSystem obje
 ## Different Aspects of the Project
 
 - [Protocols](/SOuellette22/CSC3055_Final_Cook_Holtzman_Ouellette/wiki/Protocols)
+- [Messages](/SOuellette22/CSC3055_Final_Cook_Holtzman_Ouellette/wiki/Messages)
 - [Usage](/SOuellette22/CSC3055_Final_Cook_Holtzman_Ouellette/wiki/Usage)
 
 ## Contributors
