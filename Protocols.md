@@ -22,7 +22,7 @@ sequenceDiagram
    Bootstrap Peer ->> New Peer: Store(Bootstrap peer)
    note over New Peer: Wait (1 Second)
    opt Learn about other routers
-      New Peer ->> Bootstrap Peer: Lookup(Key)
+      New Peer ->> Bootstrap Peer: Lookup(Null Key)
       Bootstrap Peer ->> New Peer: Search Reply
    end
       
