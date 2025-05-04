@@ -17,6 +17,7 @@ For our audio streaming service, we are using the built-in Java AudioSystem obje
 - [Messages](/SOuellette22/CSC3055_Final_Cook_Holtzman_Ouellette/wiki/Messages)
 - [Usage](/SOuellette22/CSC3055_Final_Cook_Holtzman_Ouellette/wiki/Usage)
 
+# The Team - Srandom 
 ## Contributors
 
 - Sean Ouellette:
@@ -24,7 +25,7 @@ For our audio streaming service, we are using the built-in Java AudioSystem obje
 
 - Seth Holtzman:
   - [GitHub Page](/SethMC26)
-
+  - Resident radio host and schizophrenic
 - Sam Cook:
   - [GitHub Page](/scook5570)
 
