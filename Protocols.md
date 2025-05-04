@@ -6,12 +6,9 @@ Being a true peer to peer network and trying to follow the core of I2P spec we h
 - [I2CP](#i2cp)
 - [Application Layer](#application-layer)
 
----
-
 ## Network Database
 
 Network database is an I2P implementation of a distributed hash table using Kademlia with a few changes. I2P uses a FloodFill algorithm where routers self-select based on bandwidth and perceived trustworthiness to be special routers to handle most traffic. Given a small network (~10,000 peers), most lookups are O(1). Floodfill routers know most of their neighborhood. Each Router tries to detect bad behavior and can report it to other routers, There are also preventions for Sybil attacks; however, this is an ongoing area of improvement for I2P. For our implementation, we assumed everyone is a flood fill router.
----
 
 ## I2NP
 
