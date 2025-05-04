@@ -1,4 +1,4 @@
-# Application Protocols
+# Protocols
 
 These are the different protocol types that we had to create, and what each one of them entails;
 
