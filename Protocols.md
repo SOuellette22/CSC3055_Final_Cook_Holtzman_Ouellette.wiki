@@ -1,6 +1,5 @@
 # Protocols
-
-These are the different protocol types that we had to create, and what each one of them entails;
+Being a true peer to peer network and trying to follow the core of I2P spec we have multiple different protocols for Network, Transport and application layers. I2NP is our network layer protocol for router to router communication, I2CP is a psuedo-transport protocol(not a true "transport" protocol) for Client to Router communication, and the application layer has all the protocols for the audio streaming service. The goal of this is to separate the responsibilities of each layer. 
 
 - [Network Database](#network-database)
 - [I2NP](#i2np)
