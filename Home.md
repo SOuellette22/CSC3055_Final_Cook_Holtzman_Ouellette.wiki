@@ -5,6 +5,12 @@
 - Audio-relay-and-packet-tunneling-through-lightweight-darknet-inspired-peer-networks-utilizing-I2P-routing-primitives
 - Transmission
 
+## C.H.A.T Application (pirate translation)
+- Cipherin’
+- Hashin’!
+- Arrr, our audacious audio packets chart a covert course ‘cross the min-i2p seas, hoppin’ from node to node through onion-layered tunnels and fresh ephemeral keys, so no landlubber can trace the wake nor name the crew!”
+- Tunnellin’!
+
 ## Overview
 
 This is our Final Project for our Network Security class, where made an audio streaming service that uses what we are calling mini-I2P. Mini-I2P is an anonymity network or "Dark net"(for the normies) inspired by I2P(Invisible Internet Project). We use a Peer-To-Peer overlay network to facilitate anonymous and confidential communication between peers. We used JSON instead of binary and do not include all of the rich features in I2P, we do try to stay true to much of the I2P spec. 
