@@ -7,7 +7,7 @@ Being a true peer to peer network and trying to follow the core of I2P spec we h
 - [Application Layer](#application-layer)
 
 ## Router
-When the router starts up it creates three thread, one RouterServiceThread(RST) to handle I2NP Router-To-Router communication, one temporary thread to bootstrap that router and a Client Service Thread(CST) to handle Router-To-Client applications. The RST and CST have a map of shared message queues to pass messages between each other. 
+When the router starts up it creates three thread, one RouterServiceThread(RST) to handle I2NP Router-To-Router communication, one temporary thread to run the [bootstrap algorithm](#Bootstraping) that router and a Client Service Thread(CST) to handle Router-To-Client applications. The RST and CST have a map of shared message queues to pass messages between each other.
 
 ```mermaid
 stateDiagram-v2
