@@ -22,11 +22,16 @@ For our audio streaming service, we are using the built-in Java AudioSystem obje
 
 - Sean Ouellette:
   - [GitHub Page](/SOuellette22)
+  - Application layer and audio streaming service
 
 - Seth Holtzman:
   - [GitHub Page](/SethMC26)
-  - Resident radio host and schizophrenic
+  - Network and transport layer: I2NP, I2CP, RouterServiceThread and ClientServiceThread
+  - Network Database: Distributed Hash Table with Sybil attack mitigation 
+  - Lead bug hunter and Wireshark Whisperer
 - Sam Cook:
+  - Network Layer: Tunnel building and security 
+  - 
   - [GitHub Page](/scook5570)
 
 
