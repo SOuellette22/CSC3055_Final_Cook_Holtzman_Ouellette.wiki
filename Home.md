@@ -30,9 +30,7 @@ For our audio streaming service, we are using the built-in Java AudioSystem obje
   - Network Database: Distributed Hash Table with Sybil attack mitigation 
   - Lead bug hunter and Wireshark Whisperer
 - Sam Cook:
-  - Network Layer: Network layer
-  - Providing anonymity and confidentiality with tunnel building and tunnel messages 
-  - Magic encryption to hide information 
   - [GitHub Page](/scook5570)
-
-
+  - Network Layer: I2NP, Tunnel Build, Tunnel Reply and Tunnel Data
+  - Providing anonymity and confidentiality with tunnel building and tunnel messages 
+  - Lead Cryptographic researcher and resident encryption wizard
