@@ -29,6 +29,8 @@ For our audio streaming service, we are using the built-in Java AudioSystem obje
 - Sean Ouellette:
   - [GitHub Page](/SOuellette22)
   - Application layer and audio streaming service
+  - Audio streaming across mini2p network 
+  - Lead radio host
 
 - Seth Holtzman:
   - [GitHub Page](/SethMC26)
