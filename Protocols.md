@@ -6,6 +6,22 @@ Being a true peer to peer network and trying to follow the core of I2P spec we h
 - [I2CP](#i2cp)
 - [Application Layer](#application-layer)
 
+## Router
+When the router starts up it creates three thread, one RouterServiceThread(RST) to handle I2NP Router-To-Router communication, one temporary thread to bootstrap that router and a Client Service Thread(CST) to handle Router-To-Client applications. The RST and CST have a map of shared message queues to pass messages between each other. 
+
+```mermaid
+stateDiagram-v2
+    state fork_state <<fork>>
+    Router --> fork_state
+    fork_state --> Bootstrap
+    fork_state --> CST
+    fork_state --> RST
+    CST --> RST
+    RST --> CST
+    Client --> CST
+    CST --> Client
+  ```
+
 ## Network Database
 
 Network database is an I2P implementation of a distributed hash table using Kademlia with a few changes. I2P uses a FloodFill algorithm where routers self-select based on bandwidth and perceived trustworthiness to be special routers to handle most traffic. Given a small network (~10,000 peers), most lookups are O(1). Floodfill routers know most of their neighborhood. Each Router tries to detect bad behavior and can report it to other routers, There are also preventions for Sybil attacks; however, this is an ongoing area of improvement for I2P. For our implementation, we assumed everyone is a flood fill router.
