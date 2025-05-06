@@ -1,6 +1,6 @@
 # Message Types
 
-This all the different types of messages that we are sending through our network. These include three different types;
+This all the different types of messages that we are sending through our network. These include three different types.
 
 Enum values are denoted as `ENUMNAME(ordinal value as number)`, messages have a similar form denoted as `message_type(ordinal value of enum)`
 
@@ -14,7 +14,54 @@ Enum values are denoted as `ENUMNAME(ordinal value as number)`, messages have a 
 This protocol is used for communication between routers.
  
 Implementation notes: Type numbers come from the I2P specification, however, I stopped types compliant with the standard for I2CP, rather just using enum ordinal values for convenience. This decision was borne out of laziness, where we are not consistent with ourselves. Arguably, the header could also be refactored to look more like the I2CP Message super class. I did I2NP first and learned from it for I2CP. An area for future improvement is to bring learnings to the I2NP class and be more consistent between protocols. 
+### Header \- This wraps all messages 
 
+`Type` \- int(internally an enum) I2NP type  
+`msgID` \- Int message ID used to prevent relay and send deliveryStatus  
+`Expiration` \- Long Epoch time message expires  
+`Message` Actual payload of I2NP message(types to follow)
+
+### Database Store(1)
+
+### Database Lookup(2)
+
+`Key` \- Base64 string of SHA256 hash of key to lookup  
+`From` \- Base64 string of SHA256 hash of who is requesting lookup  
+`replyFlag` 0 \=\> send reply directly to Router, 1 \=\> send reply to some tunnel   
+`replyTunnelID` int TunnelID to send reply \- only included if `replyFlag == 1`
+
+### Database Search Reply(3)
+
+`Key` \- Base64 string of SHA256 key of object being searched   
+`peerHashes` \- JSON Array of Base64 strings of hashes of peers router thinks is closest   
+`fromHash` \- SHA256 of RouterInfo of router this reply was sent from 
+
+### Delivery Status(10)
+
+`msgID` \- ID of message status is for   
+`Timestamp` \- Epoch time of when message was successfully created/delivered 
+
+### TunnelBuild(21)
+
+JSON Array of records. Each record has two fields `toPeer` first 16 bytes of sha256 hash record belongs to and `encData` holds encrypted information necessary for tunnel build
+
+#### encData
+
+`receiveTunnel` Int tunnelID to receive messages on   
+`ourIdent` Base64 String of SHA256 hash of our RouterIdentity   
+`nextTunnel` Int next TunnelID for forwarding the message   
+`nextIdent` Base64 String SHA256 hash of the next RouterIdentity  
+`layerKey` Base64 String of 32-byte AES key for layer encryption  
+`ivKey` The 32-byte AES key for reply encryption   
+`replyKey` Base64 String of 32-byte AES key used for reply encryption   
+`replyIV` Base64 String of 16 byte IV for replies   
+`requestTime` Epoch time in seconds when request was made  
+`sendMsgID` ID of message sent   
+`Type` Type of tunnel 
+
+### Tunnel Build Reply(22)
+
+TBD by [Samantha Cook](mailto:cooksm@merrimack.edu)
 ---
 
 ## I2CP
