@@ -165,7 +165,7 @@ C->R Message signals to destroy the session (only sessionID)
 
 These are the different types of messages that are sent between the client and the server once the connection has been started and accepted. Here are the types of messages that are sent;
 
-1. Create User (Request Message):
+### Create User (Request Message):
    - This JSON message is sent from the client to the server to create a new user in the database and set up a way to authenticate with it. The JSON message is formatted as follows;
    ```json
    {
@@ -178,7 +178,7 @@ These are the different types of messages that are sent between the client and t
 
    II. "\<password\>"; This is the password the client inputed
 
-2. Add Song, Play Song (Request Message):
+### Add Song, Play Song (Request Message):
    - This JSON message is sent from the client to the server to add a song from the client's computer to the server's database or to play a given song from the server's database if it exists in it. This JSON message is formatted as follows;
    ```json
    {
@@ -191,7 +191,7 @@ These are the different types of messages that are sent between the client and t
 
    II. "\<songname\>"; This is the song name the client inputed
 
-3. List All Songs (Request Message):
+### List All Songs (Request Message):
    - This JSON message is sent from the client to the server to list all the songs that are in the server's database. This JSON message is formatted as follows;
    ```json
    {
@@ -201,7 +201,7 @@ These are the different types of messages that are sent between the client and t
    ```
    I. "\<username\>"; This is the username the client inputed
 
-4. Authentication (Request Message):
+### Authentication (Request Message):
    - This JSON message is sent from the client to the server to authenticate the client to the server. This JSON message is formatted as follows;
    ```json
    {
@@ -217,7 +217,7 @@ These are the different types of messages that are sent between the client and t
 
    III. "\<users_otp_code\>"; This is the code that the user gets once they connect their account to an authentication service
 
-5. Server Response (Response Message):
+### Server Response (Response Message):
    - This JSON message is sent from the server to the client to tell the client if their request was approved by the server. This JSON message is formatted as follows;
    ```json
    {
@@ -230,7 +230,7 @@ These are the different types of messages that are sent between the client and t
 
    II. "\<message_from_server\>": This is the message that the server wants to send
 
-6. Byte Streaming (Byte message):
+### Byte Streaming (Byte message):
    - This JSON message is sent from either the client to the server or the server to the client, depending on the request. This JSON message is formatted as follows;
    ```json
    {
