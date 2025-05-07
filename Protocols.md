@@ -160,6 +160,57 @@ sequenceDiagram
   end
   note over Alice: Check Network DB
 ```
+### Tunnel Build Messages
+```mermaid
+sequenceDiagram
+    participant OB as Outbound Gateway (Sender)
+    participant H1 as Hop 1 (Participant)
+    participant H2 as Hop 2 (Endpoint)
+    participant H3 as Hop 3 (Inbound Gateway)
+
+    OB->>H1: Tunnel Build Message (Record for H1 and H2)
+    Note right of H1: Decrypts its record<br>Replaces record with dummy data and flag<br>Finds next hop (H2)
+
+    H1->>H2: Forwarded Tunnel Build Message<br>(Encrypted Records for H2)
+    Note right of H2: Decrypts its record<br>Replaces record with dummy data and flag<br>Finds next hop (H3)
+
+    H2->>H3: Forwarded Tunnel Build Message
+    Note right of H3: This is the indound gateway<br>Data is forwarded along the hops
+
+    H3-->>OB: Some inbound tunnel previously created.<br>If creation message is for inbound, direct send
+
+    Note over OB: Outbound Gateway receives<br>reply and marks tunnel as ready
+
+```
+### Tunnel Data Message
+The core transmission protocol...
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant GW as Tunnel Gateway (OBGW)
+    participant H1 as Tunnel Hop 1 (Participant)
+    participant H2 as Tunnel Hop 2 (Participant)
+    participant EP as Outbound Endpoint
+    participant IG as Inbound Gateway
+
+    C->>GW: I2NP Message (e.g. GarlicMessage)
+
+    Note right of C: ElGamal-encrypt payload
+    Note right of GW: AES-encrypt full message for each hop<br>with their AES keys
+
+    GW->>H1: AES Layer 3 (Encrypted Tunnel Data Message)
+    Note right of H1: Decrypts AES layer with its key<br>Finds next hop (H2)
+
+    H1->>H2: AES Layer 2 (Still Encrypted Tunnel Data)
+    Note right of H2: Decrypts AES layer with its key<br>Finds next hop (EP)
+
+    H2->>EP: AES Layer 1 (Almost decrypted)
+    Note right of EP: Decrypts AES layer<br>Now has ElGamal-encrypted I2NP payload<br>reads next hop instructions
+
+    EP->>IG: Forwards the message to inbound gateway of destination
+
+    Note left of IG: Inbound gateway repeats this process<br>its endpoint forward to destination client<br> who decrypts payload
+```
 ---
 
 ## I2CP
