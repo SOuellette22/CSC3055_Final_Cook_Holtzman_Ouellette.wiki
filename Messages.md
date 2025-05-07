@@ -62,6 +62,7 @@ JSON Array of records. Each record has two fields `toPeer` first 16 bytes of sha
 `replyFlag` indicator for hop replies if object creation was successful
 
 ### Tunnel Build Reply(22)
+
 Holds the record responses of overwrites in the tunnel build message from each hop. Message is forwarded to client. If client sees a false flag (1) it knows to drop the tunnel. No hops are alerted that the tunnel is dropped, they simply won't recieve packets to help keep the network complex.
 ---
 
