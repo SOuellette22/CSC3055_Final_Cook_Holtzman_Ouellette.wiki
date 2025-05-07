@@ -57,8 +57,8 @@ JSON Array of records. Each record has two fields `toPeer` first 16 bytes of sha
 `replyIV` Base64 String of 16 byte IV for replies   
 `requestTime` Epoch time in seconds when request was made  
 `sendMsgID` ID of message sent   
-`Type` Type of tunnel 
-`HopInfo` ArrayList of hop info for simplicity of assigning values
+`Type` Type of tunnel    
+`HopInfo` ArrayList of hop info for simplicity of assigning values    
 `replyFlag` indicator for hop replies if object creation was successful
 
 ### Tunnel Build Reply(22)
