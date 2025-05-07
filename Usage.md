@@ -90,4 +90,34 @@ ant dist
    ```
    java -jar dist/client.jar
    ```
-   
+   2. You can also run it with a custom config file:
+   ```
+   java -jar dist/client.jar --config test-data/config/clientConfig.json
+   ```
+      - To make sure that the JSON file is properly formatted, it should look as follows
+
+      ```json
+      {
+         "serverhash": "cDc+7zJGIrX9pttItlaNOwKTz9/cWCgtbRYLD0vwz7g=",
+
+         "host_BS": "127.0.0.1",
+         "port_BS": 8080,
+         "host_router": "127.0.0.1",
+         "RSTPort": 10007,
+         "CSTPort": 20007
+      }
+      ```
+
+       I. serverhash - This is the hash destination of the server
+
+       II. host_BS - This is the address of the bootstrap peer
+
+       III. port_BS - This is the port of the bootstrap peer
+
+       IV. host_router - This is the address of the router
+
+       V. RSTPort - This is the port number for the router
+
+       VI. CSTPort - This is the port number of the client service
+
+4. Once you have run everything properly, all the peers will help form tunnels with the client and the server. Then the client will get put into a console input prompt loop where they can either create a user (1), add a song to the database (2), play a Song from the database (3), or list all the songs in the database (4). 
