@@ -43,7 +43,7 @@ Implementation notes: Type numbers come from the I2P specification, however, I s
 
 ### TunnelBuild(21)
 
-JSON Array of records. Each record has two fields `toPeer` first 16 bytes of sha256 hash record belongs to and `encData` holds encrypted information necessary for tunnel build
+JSON Array of records. Each record has two fields `toPeer` first 16 bytes of sha256 hash record belongs to and `encData` holds encrypted information necessary for tunnel build.
 
 #### encData
 
@@ -58,10 +58,11 @@ JSON Array of records. Each record has two fields `toPeer` first 16 bytes of sha
 `requestTime` Epoch time in seconds when request was made  
 `sendMsgID` ID of message sent   
 `Type` Type of tunnel 
+`HopInfo` ArrayList of hop info for simplicity of assigning values
+`replyFlag` indicator for hop replies if object creation was successful
 
 ### Tunnel Build Reply(22)
-
-TBD by [Samantha Cook](mailto:cooksm@merrimack.edu)
+Holds the record responses of overwrites in the tunnel build message from each hop. Message is forwarded to client. If client sees a false flag (1) it knows to drop the tunnel. No hops are alerted that the tunnel is dropped, they simply won't recieve packets to help keep the network complex.
 ---
 
 ## I2CP
